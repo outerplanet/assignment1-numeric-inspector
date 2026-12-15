@@ -23,6 +23,17 @@ section .bss
     word_copy           resw 1
     byte_copy           resb 1
 
+    alignb 8
+
+    ; arithmetic results
+    sum_result          resq 1
+    difference_result   resq 1
+    product_result      resq 1
+    quotient_result     resq 1
+    remainder_result    resq 1
+    scaled_result       resq 1
+    signed_sum_result   resq 1
+
 section .text
 global main
 
@@ -45,6 +56,36 @@ main:
     mov [qword_copy],  r8
     mov [first_copy],  r9
     mov [second_copy], r10
+
+    ; Part C: addition
+    mov  rax, r9
+    add  rax, r10
+    mov  [sum_result], rax
+
+    ; subtraction
+    mov  rax, r9
+    sub  rax, [second_number]
+    mov  [difference_result], rax
+
+    ; multiplication
+    mov  rax, r9
+    imul rax, r10
+    mov  [product_result], rax
+
+    imul rax, r9, MULTIPLIER
+    mov  [scaled_result], rax
+
+    ; unsigned division: RDX:RAX / R10
+    mov  rax, r9
+    xor  edx, edx                   ; upper half of the dividend must be 0
+    div  r10                        ; RAX = quotient, RDX = remainder
+    mov  [quotient_result], rax
+    mov  [remainder_result], rdx
+
+    ; signed addition: ADD also works for two's complement numbers
+    mov  rax, [signed_number]
+    add  rax, r10
+    mov  [signed_sum_result], rax
 
     xor eax, eax                    ; return 0
     ret
