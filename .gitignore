@@ -1,0 +1,11 @@
+# build output (SASM / NASM / gcc)
+*.o
+*.obj
+*.exe
+*.lst
+
+# OS / editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
